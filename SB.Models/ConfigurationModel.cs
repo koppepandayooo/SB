@@ -199,6 +199,42 @@ namespace SB.Models
             }
         }
 
+        private int _boost;
+        /// <summary>dB added to every sound; what goes over full scale is cut off, so it clips (0 = off).</summary>
+        public int Boost
+        {
+            get { return _boost; }
+            set
+            {
+                _boost = value;
+                RaisePropertyChanged("Boost");
+            }
+        }
+
+        [XmlElement("Effect")]
+        public string EffectName
+        {
+            get { return _effect.ToString(); }
+            set
+            {
+                SoundEffect effect;
+                Effect = System.Enum.TryParse(value, out effect) && System.Enum.IsDefined(typeof(SoundEffect), effect) ? effect : SoundEffect.None;
+            }
+        }
+
+        private SoundEffect _effect;
+        /// <summary>Effect applied to every sound.</summary>
+        [XmlIgnore]
+        public SoundEffect Effect
+        {
+            get { return _effect; }
+            set
+            {
+                _effect = value;
+                RaisePropertyChanged("Effect");
+            }
+        }
+
         private bool _tileView;
         public bool TileView
         {

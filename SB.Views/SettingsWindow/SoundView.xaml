@@ -97,6 +97,38 @@
                 </Grid>
             </GroupBox>
 
+            <GroupBox Header="{DynamicResource Str_EffectGroup}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+
+                    <Label Grid.Row="0" Grid.Column="0" Content="{DynamicResource Str_EffectLabel}" />
+                    <ComboBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Margin="5" SelectedIndex="{Binding EffectIndex}" ToolTip="{DynamicResource Str_EffectTip}">
+                        <ComboBoxItem Content="{DynamicResource Str_EffectNone}" />
+                        <ComboBoxItem Content="{DynamicResource Str_EffectRadio}" />
+                        <ComboBoxItem Content="{DynamicResource Str_EffectReverse}" />
+                        <ComboBoxItem Content="{DynamicResource Str_EffectAlien}" />
+                        <ComboBoxItem Content="{DynamicResource Str_EffectUnderwater}" />
+                        <ComboBoxItem Content="{DynamicResource Str_EffectCathedral}" />
+                        <ComboBoxItem Content="{DynamicResource Str_EffectRetro8bit}" />
+                    </ComboBox>
+
+                    <Label Grid.Row="1" Grid.Column="0" Content="{DynamicResource Str_BoostLabel}" />
+                    <Slider Grid.Row="1" Grid.Column="1" Margin="5" Minimum="0" Maximum="40" TickFrequency="1" SmallChange="1" LargeChange="5"
+                            IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" ToolTip="{DynamicResource Str_BoostTip}"
+                            Value="{Binding Boost}" />
+                    <TextBlock Grid.Row="1" Grid.Column="2" Margin="0,0,5,0" MinWidth="56" VerticalAlignment="Center"
+                               Text="{Binding Boost, StringFormat='+{0} dB'}" />
+                </Grid>
+            </GroupBox>
+
             <GroupBox Header="{DynamicResource Str_OutputDevices}">
                 <Grid>
                     <Grid.ColumnDefinitions>

@@ -102,4 +102,16 @@
     <sys:String x:Key="Str_SpeedTip" xml:space="preserve">Playback speed of all sounds. 100 % = normal. The pitch does not change with the speed. Applies the next time a sound is played.</sys:String>
     <sys:String x:Key="Str_PitchLabel" xml:space="preserve">Pitch:</sys:String>
     <sys:String x:Key="Str_PitchTip" xml:space="preserve">Pitch of all sounds in semitones (12 = one octave). 0 = normal. The speed does not change with the pitch. Applies the next time a sound is played.</sys:String>
+    <sys:String x:Key="Str_EffectGroup" xml:space="preserve">Effect</sys:String>
+    <sys:String x:Key="Str_EffectTip" xml:space="preserve">Effect applied to all sounds. Applies the next time a sound is played.</sys:String>
+    <sys:String x:Key="Str_EffectNone" xml:space="preserve">None</sys:String>
+    <sys:String x:Key="Str_EffectRadio" xml:space="preserve">Radio / phone</sys:String>
+    <sys:String x:Key="Str_EffectReverse" xml:space="preserve">Reverse</sys:String>
+    <sys:String x:Key="Str_EffectAlien" xml:space="preserve">Alien</sys:String>
+    <sys:String x:Key="Str_EffectUnderwater" xml:space="preserve">Underwater</sys:String>
+    <sys:String x:Key="Str_EffectCathedral" xml:space="preserve">Cathedral (big reverb)</sys:String>
+    <sys:String x:Key="Str_EffectRetro8bit" xml:space="preserve">Retro 8-bit</sys:String>
+    <sys:String x:Key="Str_EffectLabel" xml:space="preserve">Effect:</sys:String>
+    <sys:String x:Key="Str_BoostLabel" xml:space="preserve">Boost:</sys:String>
+    <sys:String x:Key="Str_BoostTip" xml:space="preserve">Makes every sound this many dB louder and cuts off what goes over the top, so it clips and crackles (like raising the gain too far in Audacity). 0 = off. The volume slider still makes it quieter without removing the crackle.</sys:String>
 </ResourceDictionary>

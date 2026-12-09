@@ -1,5 +1,6 @@
 ﻿using SB.Models;
 using SB.SoundPlayer;
+using SB.Utils;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -74,6 +75,8 @@ namespace SB.Business
             StackJitter = configurationModel.StackJitter;
             PlaybackSpeed = configurationModel.PlaybackSpeed;
             Pitch = configurationModel.Pitch;
+            Effect = configurationModel.Effect;
+            Boost = configurationModel.Boost;
         }
 
         public void Play(Sound sound)
@@ -131,6 +134,12 @@ namespace SB.Business
         /// <summary>App setting: playback speed in percent (100 = normal), without changing the pitch.</summary>
         public int PlaybackSpeed { get; set; } = 100;
 
+        /// <summary>App setting: dB added to every sound, clipping it (0 = off).</summary>
+        public int Boost { get; set; }
+
+        /// <summary>App setting: effect applied to every sound.</summary>
+        public SoundEffect Effect { get; set; }
+
         /// <summary>App setting: pitch change in semitones (0 = normal), without changing the speed.</summary>
         public int Pitch { get; set; }
 
@@ -138,8 +147,8 @@ namespace SB.Business
         {
             float speed = Math.Max(50, Math.Min(200, PlaybackSpeed)) / 100f;
             float pitch = Math.Max(-12, Math.Min(12, Pitch));
-            if (_primarySoundPlayer != null) _primarySoundPlayer.PlaySound(file, volume, loop, addToPlaying, shared, delayMs, speed, pitch);
-            if (_secondarySoundPlayer != null) _secondarySoundPlayer.PlaySound(file, volume, loop, addToPlaying, shared, delayMs, speed, pitch);
+            if (_primarySoundPlayer != null) _primarySoundPlayer.PlaySound(file, volume, loop, addToPlaying, shared, delayMs, speed, pitch, Effect, Math.Max(0, Math.Min(40, Boost)));
+            if (_secondarySoundPlayer != null) _secondarySoundPlayer.PlaySound(file, volume, loop, addToPlaying, shared, delayMs, speed, pitch, Effect, Math.Max(0, Math.Min(40, Boost)));
         }
 
         public void Pause()

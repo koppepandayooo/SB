@@ -21,6 +21,8 @@ It is a modified version of [Deathcounter and Soundboard](https://github.com/Kal
 - The sort order of the sound list (added order / name A-Z / name Z-A) is shared by all presets and remembered.
 - Stacked copies start at slightly random times ("Randomness" in Settings > Sound), like several SB windows playing at once.
 - Playback speed (50-200 %) and pitch (-12 to +12 semitones) can be set independently in Settings > Sound.
+- Effects for all sounds in Settings > Sound: radio/phone, reverse, alien, underwater, cathedral (big reverb), retro 8-bit.
+- "Boost" makes sounds louder by some dB and clips them (the over-amplified, crackling sound).
 - "Check for updates" can download and install the new version for you.
 - Presets to switch between lists of sounds, even with a keyboard shortcut.
 - Pause / continue / stop shortcuts, overlap sounds, one or two output devices, minimize to tray.

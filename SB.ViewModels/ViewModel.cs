@@ -208,6 +208,30 @@ namespace SB.ViewModels
             }
         }
 
+        // The settings list the effects in the order of the enum, so the index is the effect
+        public int EffectIndex
+        {
+            get { return (int)_configurationModel.Effect; }
+            set
+            {
+                if (!Enum.IsDefined(typeof(SoundEffect), value)) return;
+                _configurationModel.Effect = (SoundEffect)value;
+                _soundManager.Effect = _configurationModel.Effect;
+                RaisePropertyChanged("EffectIndex");
+            }
+        }
+
+        public int Boost
+        {
+            get { return _configurationModel.Boost; }
+            set
+            {
+                _configurationModel.Boost = (int)value;
+                _soundManager.Boost = _configurationModel.Boost;
+                RaisePropertyChanged("Boost");
+            }
+        }
+
         public int Pitch
         {
             get { return _configurationModel.Pitch; }

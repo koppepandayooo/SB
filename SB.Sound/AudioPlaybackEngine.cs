@@ -1,4 +1,5 @@
 ﻿using SB.Models;
+using SB.Utils;
 using NAudio;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
@@ -35,10 +36,12 @@ namespace SB.SoundPlayer
 
         /// <param name="speed">Playback speed (1 = normal); the pitch is not changed by it.</param>
         /// <param name="pitchSemitones">Pitch change in semitones (0 = normal); the speed is not changed by it.</param>
+        /// <param name="boostDb">Makes the sound this much louder and clips it (0 = off).</param>
+        /// <param name="effect">Effect applied to the sound (robot voice, echo...).</param>
         /// <param name="delayMs">Start this long after now, counted in the mixer itself.</param>
         /// <param name="shared">Several copies of the sound are started together: decode it once and let the copies share it.</param>
         /// <param name="addToPlaying">Add to what is playing even when overlapping is off (used for extra copies of one sound).</param>
-        public void PlaySound(string fileName, float volume, bool loop, bool addToPlaying = false, bool shared = false, int delayMs = 0, float speed = 1f, float pitchSemitones = 0f)
+        public void PlaySound(string fileName, float volume, bool loop, bool addToPlaying = false, bool shared = false, int delayMs = 0, float speed = 1f, float pitchSemitones = 0f, SoundEffect effect = SoundEffect.None, float boostDb = 0f)
         {
             if (!Overlap && !addToPlaying)
             {
@@ -49,7 +52,7 @@ namespace SB.SoundPlayer
             CachedSound cached = shared ? CachedSound.Get(fileName) : null;
             if (cached != null)
             {
-                AddMixerInput(new MemorySampleReader(cached, loop), volume, delayMs, speed, pitchSemitones);
+                AddMixerInput(new MemorySampleReader(cached, loop), volume, delayMs, speed, pitchSemitones, effect, boostDb);
                 if (_outputDevice.PlaybackState != PlaybackState.Playing)
                 {
                     _outputDevice.Play();
@@ -68,7 +71,7 @@ namespace SB.SoundPlayer
             }
 
             SampleReader reader = new SampleReader(input, loop);
-            AddMixerInput(reader, volume, delayMs, speed, pitchSemitones);
+            AddMixerInput(reader, volume, delayMs, speed, pitchSemitones, effect, boostDb);
 
             if (_outputDevice.PlaybackState != PlaybackState.Playing)
             {
@@ -122,9 +125,13 @@ namespace SB.SoundPlayer
             return new WdlResamplingSampleProvider(input, _mixer.WaveFormat.SampleRate);
         }
 
-        private void AddMixerInput(ISampleProvider input, float volume, int delayMs = 0, float speed = 1f, float pitchSemitones = 0f)
+        private void AddMixerInput(ISampleProvider input, float volume, int delayMs = 0, float speed = 1f, float pitchSemitones = 0f, SoundEffect effect = SoundEffect.None, float boostDb = 0f)
         {
             ISampleProvider convertedInput = ConvertToRightSampleRate(ConvertToRightChannelCount(input));
+            if (effect == SoundEffect.Reverse)
+            {
+                convertedInput = new ReverseSampleProvider(convertedInput);
+            }
 
             // Resampling alone changes speed and pitch together; the pitch shifter then moves the pitch to where it
             // should be, so speed and pitch can be set independently
@@ -136,6 +143,14 @@ namespace SB.SoundPlayer
             if (Math.Abs(pitchFactor - 1f) > 0.001f)
             {
                 convertedInput = new SmbPitchShiftingSampleProvider(convertedInput, 2048, 4, pitchFactor);
+            }
+            if (effect != SoundEffect.None && effect != SoundEffect.Reverse)
+            {
+                convertedInput = new EffectSampleProvider(convertedInput, effect);
+            }
+            if (boostDb > 0)
+            {
+                convertedInput = new BoostSampleProvider(convertedInput, boostDb);
             }
             if (delayMs > 0)
             {

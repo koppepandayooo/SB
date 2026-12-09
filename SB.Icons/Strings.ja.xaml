@@ -102,4 +102,16 @@
     <sys:String x:Key="Str_SpeedTip" xml:space="preserve">すべての音の再生速度です。100 % = 通常。速度を変えても音の高さは変わりません。次に音を鳴らしたときから反映されます。</sys:String>
     <sys:String x:Key="Str_PitchLabel" xml:space="preserve">ピッチ:</sys:String>
     <sys:String x:Key="Str_PitchTip" xml:space="preserve">すべての音の高さを半音単位で変えます（12 = 1オクターブ）。0 = 通常。ピッチを変えても速さは変わりません。次に音を鳴らしたときから反映されます。</sys:String>
+    <sys:String x:Key="Str_EffectGroup" xml:space="preserve">エフェクト</sys:String>
+    <sys:String x:Key="Str_EffectTip" xml:space="preserve">すべての音にかけるエフェクトです。次に音を鳴らしたときから反映されます。</sys:String>
+    <sys:String x:Key="Str_EffectNone" xml:space="preserve">なし</sys:String>
+    <sys:String x:Key="Str_EffectRadio" xml:space="preserve">無線・電話</sys:String>
+    <sys:String x:Key="Str_EffectReverse" xml:space="preserve">逆再生</sys:String>
+    <sys:String x:Key="Str_EffectAlien" xml:space="preserve">宇宙人</sys:String>
+    <sys:String x:Key="Str_EffectUnderwater" xml:space="preserve">水中</sys:String>
+    <sys:String x:Key="Str_EffectCathedral" xml:space="preserve">大聖堂（すごい残響）</sys:String>
+    <sys:String x:Key="Str_EffectRetro8bit" xml:space="preserve">レトロゲーム（8bit）</sys:String>
+    <sys:String x:Key="Str_EffectLabel" xml:space="preserve">エフェクト:</sys:String>
+    <sys:String x:Key="Str_BoostLabel" xml:space="preserve">音割れブースト:</sys:String>
+    <sys:String x:Key="Str_BoostTip" xml:space="preserve">すべての音をこの dB だけ大きくして、はみ出した分を切り落とすので音が割れます（Audacityで増幅しすぎたときと同じ）。0 = オフ。音量スライダーを下げても音割れはそのままで、うるささだけ下がります。</sys:String>
 </ResourceDictionary>
